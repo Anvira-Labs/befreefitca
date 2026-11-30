@@ -145,9 +145,10 @@ footer h4{color:var(--band-ink);font-size:.8rem;font-family:var(--mono);letter-s
 footer li{padding:4px 0}footer a:hover{color:var(--lime)}
 footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid #22332c;font-size:.8rem}
 
-.reveal{opacity:0;transform:translateY(14px);transition:.6s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* Reveal only hides content when JS is running (html.js); see premium.css for the motion. */
+html.js .reveal{opacity:0;transform:translateY(14px);transition:.6s}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* Logo */
 .brand-logo{width:40px;height:40px;border-radius:10px;object-fit:cover}
