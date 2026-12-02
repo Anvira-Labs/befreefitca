@@ -1,0 +1,14 @@
+{
+  "name": "Befree Inc",
+  "short_name": "Befree",
+  "description": "Canadian health-tech and software company: the BeFree nutrition app, process digitization, legacy migration and managed engineering.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#1b55c4",
+  "icons": [
+    {"src": "/assets/befree-website-logo-kit/favicon/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/befree-website-logo-kit/favicon/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
