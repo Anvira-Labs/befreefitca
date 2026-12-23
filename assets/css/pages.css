@@ -42,3 +42,6 @@
 .flow li{background:#fffdf8;border-radius:var(--r);padding:24px;border-top:5px solid var(--green)}
 .cta-band{text-align:center}.cta-band .cta-row{justify-content:center}
 @media(max-width:759px){.shifts{gap:40px}.shift{gap:4px}}
+#contact-form .form-status{padding:12px 14px;border-radius:10px;background:#fbf7ef;color:#7a1f1f;font-size:.95rem}
+#contact-form .form-status.is-success{color:#0a4f48}
+#contact-form .form-status[hidden]{display:none}

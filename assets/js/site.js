@@ -183,15 +183,31 @@
     });
   }
 
-  // Contact form: opens the visitor's mail app with a prefilled message (no third-party form service).
+  // Contact form, delivered by Web3Forms. Without JS it still posts as a normal HTML form.
+  // Success is only shown once the service confirms delivery; on failure the text stays in the form.
   var f = d.getElementById('contact-form');
   if (f) {
+    var status = f.querySelector('.form-status'), submit = f.querySelector('button[type="submit"]');
+    var show = function (text, sent) {
+      status.hidden = false;
+      status.classList.toggle('is-success', !!sent);
+      status.textContent = text;
+    };
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var fd = new FormData(f);
-      var subject = 'Enquiry: ' + (fd.get('topic') || 'Befree Inc');
-      var body = 'Name: ' + fd.get('name') + '\nCompany: ' + fd.get('company') + '\nEmail: ' + fd.get('email') + '\n\n' + fd.get('message');
-      window.location.href = 'mailto:info@befreefit.ca?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var label = submit.textContent, company = f.elements.company.value.trim();
+      var failed = 'Your message could not be sent. Please email info@befreefit.ca instead. Your text is still in the form so you can copy it.';
+      f.elements.subject.value = 'befreefit.ca enquiry: ' + f.elements.topic.value + (company ? ' (' + company + ')' : '');
+      submit.disabled = true;
+      submit.textContent = 'Sending...';
+      status.hidden = true;
+      fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
+        .then(function (res) { return res.json().then(function (data) { return res.ok && data.success === true; }); })
+        .then(function (sent) {
+          if (sent) { f.reset(); show('Thanks, your message has been sent. We will reply by email.', true); } else { show(failed); }
+        })
+        .catch(function () { show(failed); })
+        .then(function () { submit.disabled = false; submit.textContent = label; });
     });
   }
 })();

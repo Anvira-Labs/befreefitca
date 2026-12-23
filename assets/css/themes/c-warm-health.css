@@ -1,5 +1,5 @@
 /* Template C — Warm Health: cream paper, deep teal, soft large radii, friendly and trustworthy */
-:root:root{--ink:#16302b;--ink-2:#3d5750;--ink-3:#6c8680;--paper:#fbf7ef;--warm:#f2eadb;--line:#e4d9c3;--green:#0f6b62;--green-deep:#0a4f48;--green-tint:#dcefe9;--lime:#f2b36b;--band:#0f3d37;--band-ink:#fbf7ef;--band-dim:#b6cfc8;--r:26px;--sans:'Avenir Next','Segoe UI',Inter,sans-serif;color-scheme:light}
+:root:root{--ink:#16302b;--ink-2:#3d5750;--ink-3:#516a64;--paper:#fbf7ef;--warm:#f2eadb;--line:#e4d9c3;--green:#0f6b62;--green-deep:#0a4f48;--green-tint:#dcefe9;--lime:#f2b36b;--band:#0f3d37;--band-ink:#fbf7ef;--band-dim:#b6cfc8;--r:26px;--sans:'Avenir Next','Segoe UI',Inter,sans-serif;color-scheme:light}
 body{background:var(--paper)}
 h1,h2,h3{font-weight:700;letter-spacing:-.03em}
 h1{font-size:clamp(2.3rem,5.6vw,4.2rem)}
