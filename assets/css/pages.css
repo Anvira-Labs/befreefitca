@@ -45,3 +45,5 @@
 #contact-form .form-status{padding:12px 14px;border-radius:10px;background:#fbf7ef;color:#7a1f1f;font-size:.95rem}
 #contact-form .form-status.is-success{color:#0a4f48}
 #contact-form .form-status[hidden]{display:none}
+#contact-form .btn{justify-content:center}
+.from small{opacity:1}

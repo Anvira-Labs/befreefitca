@@ -134,16 +134,6 @@
         if (k < 1) requestAnimationFrame(step);
       })(performance.now());
     });
-    // Count-up for numeric proof figures (final text is restored exactly)
-    once(all('.proof b').filter(function (b) { return /^\d+\D/.test(b.textContent); }), function (b) {
-      var txt = b.textContent, m = txt.match(/^(\d+)(.*)$/), n = +m[1], t0 = null;
-      (function step(t) {
-        if (!t0) t0 = t;
-        var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
-        b.textContent = k < 1 ? Math.round(n * e) + m[2] : txt;
-        if (k < 1) requestAnimationFrame(step);
-      })(performance.now());
-    });
     // Infinite marquee (original chips stay in the accessibility tree, the clone is hidden)
     all('[data-marquee]').forEach(function (c) {
       var track = d.createElement('div'), set = d.createElement('div');
@@ -192,6 +182,7 @@
       status.hidden = false;
       status.classList.toggle('is-success', !!sent);
       status.textContent = text;
+      status.scrollIntoView({ behavior: 'instant', block: 'center' });
     };
     f.addEventListener('submit', function (e) {
       e.preventDefault();
